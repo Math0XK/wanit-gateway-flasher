@@ -39,6 +39,9 @@ jobs:
       - name: Installer les dépendances verrouillées
         run: pip install --require-hashes --no-deps -r requirements-build.lock
 
+      - name: Tests unitaires
+        run: python -m unittest discover -s tests -t .
+
       - name: Construire l'exe
         run: python tools/build.py
 

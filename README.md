@@ -129,6 +129,14 @@ python -m wanit_flasher
 
 L'application se lance comme un module (`python -m wanit_flasher`), pas via `python wanit_flasher\app.py`, qui utilise des imports relatifs. Si PowerShell refuse `Activate.ps1`, appelez directement `.\.venv\Scripts\python.exe -m wanit_flasher`.
 
+### Tests
+
+```powershell
+python -m unittest discover -s tests -t .
+```
+
+Ils couvrent la lecture de la flash (`partitions.py` : table, otadata, choix du slot de démarrage), la validation d'une image et le plan d'écriture qui préserve la NVS (`flasher.py`), ainsi que le téléchargement vérifié et le manifeste signé (`github.py`), sur des images synthétiques et sans réseau ni matériel. Ils tournent sur GitHub Actions à chaque push et pull request (`.github/workflows/tests.yml`), et avant chaque construction de release.
+
 ### Simuler un appareil sans matériel
 
 `tools/simulate_device.py` lance la vraie interface avec un ESP32-C6 virtuel, dans l'état d'un banc provisionné puis mis à jour par OTA : `app0` contient la dernière release, `app1` une copie dont la version est remplacée par `v2.0.0`, l'otadata désigne `app1` et la NVS contient des réglages fictifs. Le journal indique à chaque redémarrage si ces réglages ont survécu. Au premier redémarrage après un flash, le firmware simulé déclenche un rollback (pire cas). Seuls le port série et esptool sont simulés : l'image est la vraie release, téléchargée et vérifiée.
